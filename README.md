@@ -45,7 +45,7 @@ Tested on EndeavourOS, Hyprland 0.56, Electron 44, 28 Oct 2026, by driving the r
 **Caveats**
 
 - Terminals paste with Ctrl+Shift+V, so Ctrl+V does not paste there.
-- Keyboard input must not be held by another panel: an open `quickshell:sidebarLeft` swallowed all keys during testing.
+- Keyboard input must not be held by another panel: an open `quickshell:sidebarLeft` swallowed all keys during testing. Layer-shell panels with exclusive keyboard focus cannot be overridden by any window focus request, so the port now detects them (namespace match on the top/overlay layers; pattern in `CLIPLINE_GRAB_LAYERS`, `none` disables) and shows a notice / refuses to send paste keys instead of failing silently. Focus changes are also confirmed through `hyprctl activewindow` and retried. Not yet re-verified on a live session.
 - Electron cannot register global shortcuts on Wayland: bind a key in Hyprland instead (see below).
 
 ## Requirements

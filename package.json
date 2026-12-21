@@ -8,7 +8,7 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron --ozone-platform=wayland .",
-    "test": "node --check main.cjs && node --check lib/native.cjs"
+    "test": "node --check main.cjs && node --check lib/native.cjs && node --test test/"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",
